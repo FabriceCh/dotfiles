@@ -10,6 +10,10 @@ vim.opt.showmode = false
 -- disable netrw at the very start of your init.lua
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+--
+---- if #vim.fn.argv() == 0 then
+-- 	require("nvim-tree.api").tree.open()
+-- end
 
 -- optionally enable 24-bit colour
 -- vim.opt.termguicolors = true
@@ -18,11 +22,6 @@ vim.g.loaded_netrwPlugin = 1
 
 -- Set window title
 vim.opt.title = true
--- Set <space> as the leader key
--- See `:help mapleader`
---  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
@@ -34,7 +33,7 @@ vim.opt.number = true
 
 vim.opt.relativenumber = true
 
--- Enable mouse mode, can be useful for resizing splits for example!
+-- Enable mouse mode, can be useful for resizing splits for example
 vim.opt.mouse = "a"
 
 -- Sync clipboard between OS and Neovim.
@@ -72,7 +71,7 @@ vim.opt.splitbelow = true
 vim.opt.list = true
 vim.opt.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
 
--- Preview substitutions live, as you type!
+-- Preview substitutions live, as you type
 vim.opt.inccommand = "split"
 
 -- Show which line your cursor is on
@@ -85,3 +84,28 @@ vim.opt.scrolloff = 10
 vim.opt.hlsearch = true
 
 vim.diagnostic.config({ jump = { float = true } })
+
+-- python3 maybe gets resolved after by another plugin for lsp and linting
+vim.g.loaded_python3_provider = 0
+
+-- setting the color for cursorline needs to be done before setting the colorscheme
+vim.api.nvim_create_autocmd("ColorScheme", {
+	command = [[highlight Visual guibg=#6b4687 ]],
+})
+
+local lineColor = "grey"
+vim.api.nvim_set_hl(0, "LineNrAbove", { fg = lineColor })
+vim.api.nvim_set_hl(0, "LineNr", { bold = true })
+vim.api.nvim_set_hl(0, "LineNrBelow", { fg = lineColor })
+
+-- [[ Basic Autocommands ]]
+--  See `:help lua-guide-autocommands`
+-- Highlight when yanking text
+--  See `:help vim.highlight.on_yank()`
+vim.api.nvim_create_autocmd("TextYankPost", {
+	desc = "Highlight when yanking (copying) text",
+	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
+	callback = function()
+		vim.highlight.on_yank()
+	end,
+})

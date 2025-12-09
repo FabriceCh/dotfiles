@@ -1,31 +1,31 @@
 @define-color coolgrey #fffffa;
 @define-color lightgrey #54729D;
-@define-color planetlight #898883;
+@define-color bluegrey #34427D;
+@define-color planetlight #5C5F77;
 @define-color bluehighlight #D5EFFF;
 
 @define-color tooltipbackground #effeee;
-@define-color swaybackground #ebebe7;
+@define-color swaybackground #000000;
 
-@define-color blue #1e66f5;
-@define-color globalforeground #EFF1F5;
-@define-color whiteseethrough alpha(#EFF1F5, 0.69);
-@define-color blackseethrough alpha(#000000, 0.4);
+@define-color globalforeground #dFe1e5;
+@define-color whiteseethrough alpha(#5C5F77, 0.69);
+@define-color blackseethrough alpha(#000000, 0.69);
 @define-color puccinblack #5C5F77;
-@define-color audiobackground #40A02B;
-@define-color idle_inhibbackground #04a5e5;
-@define-color languagebackground #7287FD;
-@define-color membackground #dc8a78;
-@define-color cpubackground #df8e1d;
-@define-color gpubackground #d20f39;
-@define-color traybackground #8839ef;
-@define-color powerbackground #efde7d;
+@define-color audiobackground #34427D;
+@define-color idle_inhibbackground #34427D;
+@define-color languagebackground #34427D;
+@define-color membackground #34427D;
+@define-color cpubackground #34427D;
+@define-color gpubackground #34427D;
+@define-color traybackground #000000;
+@define-color powerbackground #D5EFFF;
 
 
 * {
     border: none;
     border-radius: 0;
-    font-family: "AnonymiceProNerdFont";
-    font-size: 17px;
+    font-family: "AnonymousProNerdFont";
+    font-size: 12px;
     min-height: 0;
 }
 
@@ -35,8 +35,8 @@ window#waybar {
     opacity: 1;
 }
 
-window#waybar, .modules-right, .modules-left, .modules-center {
-    border-bottom: 4px solid white;
+window#waybar {
+    border-bottom: 1px solid @blackseethrough;
 }
 
 tooltip {
@@ -127,7 +127,7 @@ tooltip label {
 
  /* SWAY */
 #custom-sway_left_sep {
-    background: @whiteseethrough;
+    background: @swaybackground;
     color: @swaybackground;
 }
 
@@ -172,7 +172,7 @@ tooltip label {
     color: @powerbackground;
 }
 
- /* MEM */
+ /* MEM & CPU */
 #custom-mem_right_sep {
     background: @whiteseethrough;
     color: @membackground;
@@ -188,6 +188,11 @@ tooltip label {
     color: @globalforeground;
 }
 
+#cpu {
+    background: @membackground;
+    color: @globalforeground;
+}
+
  /* CPU */
 #custom-cpu_right_sep {
     background: @whiteseethrough;
@@ -199,7 +204,7 @@ tooltip label {
     color: @cpubackground;
 }
 
-#cpu_group {
+#network {
     background: @cpubackground;
     color: @globalforeground;
 }
@@ -215,7 +220,7 @@ tooltip label {
     color: @gpubackground;
 }
 
-#gpu_group {
+#battery {
     background: @gpubackground;
     color: @globalforeground;
 }
@@ -226,9 +231,14 @@ tooltip label {
     color: @traybackground;
 }
 
+#custom-tray_left_space {
+    background: @traybackground;
+    color: @traybackground;
+}
+
 #custom-tray_right_sep {
-    background: @whiteseethrough;
-    /* background: @traybackground; */
+    /* background: @whiteseethrough; */
+    background: @traybackground;
     color: @traybackground;
 }
 

@@ -1,6 +1,7 @@
 // -*- mode: jsonc -*-
 [{
-    "output": "!eDP-1",
+    // "output": "!eDP-1",
+    "ipc": true,
     "name": "external",
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
@@ -10,7 +11,7 @@
     // Choose the order of the modules
     "modules-left": [
         // "network",
-        "custom/edge_modules_left_sep",
+        // "custom/edge_modules_left_sep",
         "custom/sway_left_sep",
         "sway/workspaces",
         "sway/mode",
@@ -26,9 +27,6 @@
         "custom/audio_left_sep",
         "group/audio_group",
         "custom/audio_right_sep",
-        "custom/power_left_sep",
-        "group/power_group",
-        "custom/power_right_sep",
         "custom/left_modules_right_sep"
     ],
     "modules-center": [
@@ -42,19 +40,24 @@
         "custom/right_modules_left_sep",
         "custom/mem_left_sep",
         "memory",
+        "cpu",
         "custom/mem_right_sep",
         // "temperature",
         // "backlight",
         "custom/cpu_left_sep",
-        "group/cpu_group",
+        "network",
         "custom/cpu_right_sep",
         "custom/gpu_left_sep",
-        "group/gpu_group",
+        "battery",
         "custom/gpu_right_sep",
+        "custom/power_left_sep",
+        "group/power_group",
+        "custom/power_right_sep",
         "custom/tray_left_sep",
+        "custom/tray_left_space",
         "tray",
-        "custom/tray_right_sep",
-        "custom/edge_modules_right_sep"
+        "custom/tray_right_sep"
+        // "custom/edge_modules_right_sep"
         // "custom/power"
     ],
     "include": [

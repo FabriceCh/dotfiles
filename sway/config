@@ -35,7 +35,7 @@ mode "$game_mode" {
 include /etc/sway/config-vars.d/*
 
 ### Output configuration
-output * bg ~/.config/sway/wallpapers/catinspace.png fill
+output * bg ~/.config/sway/wallpapers/sc2.png fill
 #
 # Example configuration:
 #
@@ -51,17 +51,20 @@ output * bg ~/.config/sway/wallpapers/catinspace.png fill
 # Example configuration:
 #
 exec swayidle -w \
-         timeout 600 'swaylock -f -c 000000' \
+         timeout 600 "swaylock -f -c 000000" \
          timeout 800 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-         before-sleep 'swaylock -f -c 000000'
+         before-sleep "swaylock -f -c 000000"
 #
 # This will lock your screen after 300 seconds of inactivity, then turn off
 # your displays after another 300 seconds, and turn your screens back on when
 # resumed. It will also lock your screen before your computer goes to sleep.
 
-bindsym $super+l exec swaylock -c 101010
+bindsym $super+l exec swaylock -c 000000
+# bindsym $super+Shift+l exec systemctl suspend
+bindsym $super+Shift+l exec swaylock -c 101000 -f & sleep 0.1 && systemctl suspend
 
-}
+bindsym XF86MonBrightnessUp exec brightnessctl set 3%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 3%-
 
 # You can get the names of your inputs by running: swaymsg -t get_inputs
 # Read `man 5 sway-input` for more information about this section.
@@ -73,10 +76,14 @@ bindsym $super+l exec swaylock -c 101010
      repeat_rate 100
  }
 
- input "1133:50503:Logitech_USB_Receiver" {
+ input "1267:12981:ELAN06D4:00_04F3:32B5_Mouse" {
      accel_profile "flat"
      pointer_accel 0.85
  }
+
+input "type:keyboard" {
+    xkb_options caps:ctrl_modifier 
+}
 
 ### Red light for the sun for the eyes
 exec wlsunset -s 19:00 -S 06:00 -d 1800
@@ -92,7 +99,7 @@ focus_follows_mouse no
 seat seat0 xcursor_theme phinger-cursors-light 26
 
 # font
-font "AnonymiceProNerdFont 12"
+font "AnonymousProNerdFont 12"
 
 # borders
 smart_borders on
@@ -261,6 +268,8 @@ bindsym $mod+r mode "resize"
 
 bar {
      swaybar_command waybar
+     # mode hide
+     # modifier $mod
 }
 
 include /etc/sway/config.d/*
@@ -295,22 +304,4 @@ client.focused_inactive		$darkgray	$darkgray	$crust  	$darkgray	$darkgray
 client.urgent           	$pinky  	$black  	$pinky	        $pinky  	$pinky
 client.placeholder      	$colorin	$colorin	$colorin	$colorin 	$colorin
 
-
-#
-# SwayFX
-#
-
-blur enable
-# shadows enable
-corner_radius 10
-
-layer_effects "waybar" {
-    blur enable;
-    # shadows enable;
-}
-
-layer_effects "wofi" {
-    blur enable;
-    corner_radius 10;
-}
-
+exec_always /home/faber/.config/sway/output-hotplug.sh

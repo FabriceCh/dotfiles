@@ -68,7 +68,7 @@
         }
     },
     "tray": {
-        "icon-size": 21,
+        "icon-size": 18,
         "spacing": 10,
         "show-passive-items": true
     },
@@ -100,11 +100,11 @@
                     }
     },
     "cpu": {
-        "format": " Usage: {usage}% ",
+        "format": "   {usage}% ",
         // "tooltip": false
     },
     "memory": {
-        "format": "   {}% ",
+        "format": "    {}% ",
         "tooltip-format": "{used}/{total}GiB"
     },
     "temperature": {
@@ -126,11 +126,11 @@
             "warning": 15,
             "critical": 5
         },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% 󱐋",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
+        "format": " {icon}   {capacity}% ",
+        "format-full": "{capacity}% {icon} ",
+        "format-charging": "{capacity}% 󱐋 ",
+        "format-plugged": "{capacity}%  ",
+        "format-alt": "{time} {icon} ",
         // "format-good": "", // An empty format will hide the module
         "format-full": "",
         "format-icons": ["", "", "", "", ""]
@@ -151,7 +151,7 @@
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ({signalStrength}%)  ",
+        "format-wifi": "    {signalStrength}% {essid} ",
         "format-ethernet": "{ipaddr}/{cidr} ",
         "tooltip-format": "{ifname} via {gwaddr}",
         "format-linked": "{ifname} (No IP) ",
@@ -161,8 +161,8 @@
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
         "format": " {volume}% {icon}  - {format_source}",
-        "format-bluetooth": " {volume}% {icon} {format_source}",
-        "format-bluetooth-muted": "  {icon} {format_source}",
+        "format-bluetooth": " {volume}% {icon}  {format_source}",
+        "format-bluetooth-muted": "  {icon}  {format_source}",
         "format-muted": "  {format_source}",
         "format-source": " {volume}%  ",
         "format-source-muted": " ",

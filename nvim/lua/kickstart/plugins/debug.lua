@@ -19,8 +19,9 @@ return {
 		"williamboman/mason.nvim",
 		"jay-babu/mason-nvim-dap.nvim",
 
-		-- Add your own debuggers here
 		"leoluz/nvim-dap-go",
+		-- debugger for python
+		"mfussenegger/nvim-dap-python",
 	},
 	config = function()
 		local dap = require("dap")
@@ -36,7 +37,6 @@ return {
 			handlers = {},
 
 			-- You'll need to check that you have the required things installed
-			-- online, please don't ask me how to install them :)
 			ensure_installed = {
 				-- Update this to ensure that you have the debuggers for the langs you want
 				"delve",
@@ -81,6 +81,16 @@ return {
 		dap.listeners.after.event_initialized["dapui_config"] = dapui.open
 		dap.listeners.before.event_terminated["dapui_config"] = dapui.close
 		dap.listeners.before.event_exited["dapui_config"] = dapui.close
+		dap.configurations.python = {
+			{
+				type = "python",
+				request = "launch",
+				name = "Launch file",
+				program = "${file}",
+				pythonPath = "python",
+				cwd = vim.fn.getcwd(),
+			},
+		}
 
 		-- Install golang specific config
 		require("dap-go").setup({
@@ -90,5 +100,9 @@ return {
 				detached = vim.fn.has("win32") == 0,
 			},
 		})
+		require("dap-python").setup("debugpy-adapter")
+
+		vim.cmd("hi DapBreakpointColor guifg=#fa4848")
+		vim.fn.sign_define("DapBreakpoint", { text = "󰻂", texthl = "DapBreakpointColor", linehl = "", numhl = "" })
 	end,
 }

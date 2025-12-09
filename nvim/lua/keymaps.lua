@@ -3,6 +3,12 @@
 --  See `:help vim.keymap.set()`
 -- ----------------------------------
 
+-- Set <space> as the leader key
+-- See `:help mapleader`
+--  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- Clear search highlight on pressing <Esc> in normal mode
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
@@ -24,7 +30,8 @@ vim.keymap.set("v", "<", "<gv", { desc = "Unindent selection" })
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
-vim.keymap.set("n", "<leader>p", ":w | sp | resize 15 | term python % <cr>", { desc = "Run python on current file" })
+-- vim.keymap.set("n", "<leader>p", ":w | sp | resize 15 | term python % <cr>", { desc = "Run python on current file" })
+vim.keymap.set("n", "<leader>p", ":w | :RunFile term<CR>", { noremap = true, silent = false })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -44,6 +51,12 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper win
 
 -- Toggle between relative and hybrid line numbers
 vim.api.nvim_set_keymap("n", "<leader>N", ":lua ToggleLineNumbers()<CR>", { noremap = true, silent = true })
+
+-- Open Oil (file explorer)
+vim.api.nvim_set_keymap("n", "<leader>o", ":Oil<CR>", { noremap = true, silent = true })
+
+-- Docstring generation
+vim.api.nvim_set_keymap("n", "<Leader>n", ":lua require('neogen').generate()<CR>", { noremap = true, silent = true })
 
 function ToggleLineNumbers()
 	if vim.wo.relativenumber then
