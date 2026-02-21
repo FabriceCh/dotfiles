@@ -50,13 +50,16 @@ require("lazy").setup({
 	require("plugins.gitsigns"),
 	require("plugins.harpoon"),
 	require("plugins.lsp"),
+	require("plugins.lazydev"),
 	require("plugins.lualine"),
-	require("plugins.peek"),
+	-- require("plugins.peek"), -- not using in favor of markview
 	require("plugins.telescope"),
 	require("plugins.whichkey"),
 	require("plugins.coderunner"),
 	require("plugins.comment"),
 	require("plugins.oil"),
+	require("plugins.copilot"),
+	require("plugins.spectre"),
 
 	require("kickstart.plugins.lint"),
 	require("plugins.conform"),
@@ -65,6 +68,8 @@ require("lazy").setup({
 	require("plugins.todocomments"),
 	require("plugins.mini"),
 	require("plugins.treesitter"),
+
+	require("plugins.markview"), -- needs to be loaded after the color scheme
 }, {
 	ui = {
 		-- If you are using a Nerd Font: set icons to an empty table which will use the

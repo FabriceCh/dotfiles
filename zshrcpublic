@@ -64,4 +64,5 @@ eval "$(starship init zsh)"
 
 alias claer="clear"
 alias clera="clear"
+alias uvim="uv run nvim"
 

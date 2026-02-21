@@ -31,7 +31,7 @@
         "format": "<span style=\"italic\">{}</span>"
     },
     "sway/language": {
-        "format": "󰌌  {short}",
+        "format": "󰌌   {short}",
         "on-click": "swaymsg input type:keyboard xkb_switch_layout next",
     },
     "mpd": {

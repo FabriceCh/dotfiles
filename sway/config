@@ -70,19 +70,17 @@ bindsym XF86MonBrightnessDown exec brightnessctl set 3%-
 # Read `man 5 sway-input` for more information about this section.
 #
 
- input "1452:591:SONiX_QK65V2" {
-     xkb_layout us,ca
-     repeat_delay 250
-     repeat_rate 100
- }
-
- input "1267:12981:ELAN06D4:00_04F3:32B5_Mouse" {
+# type:pointer (leave the exact name so that touchpads doesn't get affected)
+ input "9354:65328:Darmoshark_RF_Dongle" {
      accel_profile "flat"
-     pointer_accel 0.85
+     pointer_accel 0.95
  }
 
 input "type:keyboard" {
     xkb_options caps:ctrl_modifier 
+    xkb_layout us,ca
+    repeat_delay 350
+    repeat_rate 80
 }
 
 ### Red light for the sun for the eyes

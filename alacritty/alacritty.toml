@@ -3,7 +3,7 @@
 opacity = 0.9
 
 [font]
-normal = { family = "AnonymiceProNerdFontMono", style = "Regular" }
+normal = { family = "AnonymousProNerdFontMono", style = "Regular" }
 
 size = 15.5
 
